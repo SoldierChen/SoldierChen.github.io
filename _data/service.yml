@@ -1,17 +1,32 @@
-# Service entries appear on the page in the order listed here.
-- role: Student Forum Chair
-  detail: ICCD (2026)
+- title: Conference Service
+  entries:
+    - years: 2026
+      role: Student Forum Chair
+      venues: ICCD
+    - years: 2026
+      role: Technical Program Committee
+      venues: MICRO, VLDB, ICCD, ASP-DAC
+    - years: 2026
+      role: Demo Program Committee
+      venues: ICPP
+    - years: 2024
+      role: Technical Program Committee
+      venues: ChinaSys
+    - years: 2024
+      role: Conference Reviewer
+      venues: ICDCS, CCGrid
 
-- role: Technical Program Committee
-  detail: MICRO (2026), VLDB (2026), ICCD (2026), ASP-DAC (2026), and ChinaSys (2024)
-
-- role: Demo Program Committee
-  detail: ICPP (2026)
-
-- role: Journal Reviewer
-  detail: >-
-    TPDS (2025–2026), TCAD (2024–2026), TCASAI (2024–2025), TC (2024), TKDE (2024), TRETS (2025),
-    TODAES (2025), Information Sciences (2024), and Frontiers of Computer Science (2026)
-
-- role: Conference Reviewer
-  detail: ICDCS (2024) and CCGrid (2024)
+- title: Journal Reviewer
+  entries:
+    - years: 2026
+      venues: Frontiers of Computer Science
+    - years: 2025–2026
+      venues: TPDS
+    - years: 2024–2026
+      venues: TCAD
+    - years: 2025
+      venues: TRETS, TODAES
+    - years: 2024–2025
+      venues: TCASAI
+    - years: 2024
+      venues: TC, TKDE, Information Sciences

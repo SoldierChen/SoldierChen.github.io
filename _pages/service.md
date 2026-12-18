@@ -2,7 +2,6 @@
 layout: page
 permalink: /service/
 title: Academic Service
-description: Academic and professional service.
 nav: true
 nav_order: 5
 ---

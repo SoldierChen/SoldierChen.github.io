@@ -1,5 +1,6 @@
 ---
 layout: post
+preview: "[SAFS](/publications/#SAFS) was accepted to **ICNP 2026**."
 date: 2026-07-22 00:00:00+0800
 inline: true
 related_posts: false

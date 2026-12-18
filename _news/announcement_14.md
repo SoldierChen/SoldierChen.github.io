@@ -1,5 +1,6 @@
 ---
 layout: post
+preview: "Five papers were accepted to **MICRO 2026**, including [SCOPE](/publications/#SCOPE), [Ultra-DSP](/publications/#UltraDSP) and [MFNNS](/publications/#MFNNS)."
 date: 2026-07-08 07:59:00-0400
 inline: true
 related_posts: false

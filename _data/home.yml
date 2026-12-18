@@ -2,68 +2,59 @@ profile:
   name: Xinyu Chen
   image: prof_pic_xinyu_ccfsys_cleaned.png
   role: Assistant Professor
-  affiliations:
-    - url: https://www.hkust-gz.edu.cn/
-      label: The Hong Kong University of Science and Technology (Guangzhou)
-    - url: https://hkust.edu.hk/
-      label: Affiliate Assistant Professor @ HKUST
   office: W1-L4-407, HKUST(GZ)
 
 biography:
-  title: Biography
   paragraphs:
     - >-
-      I am an Assistant Professor in the Microelectronics Thrust at
-      [The Hong Kong University of Science and Technology (Guangzhou)](https://www.hkust-gz.edu.cn/).
-      Before joining HKUST(GZ), I was a Principal Engineer at Hisilicon, working on next-generation DPUs.
-      I received my Ph.D. in computer science from the National University of Singapore (NUS) in 2022,
-      where I was supervised by [Prof. Bingsheng He](https://www.comp.nus.edu.sg/~hebs/)
-      and collaborated closely with [Prof. Weng-Fai Wong](https://www.comp.nus.edu.sg/~wongwf/)
-      and [Prof. Deming Chen](https://dchen.ece.illinois.edu/).
+      I lead the [Custom Computing Lab (CLab)](people/) in the Microelectronics Thrust.
+      We build AI accelerators and infrastructure for inference.
+      I’m an Affiliate Assistant Professor at [HKUST](https://hkust.edu.hk/).
+      Previously, I worked on DPUs as a Principal Engineer at HiSilicon.
+      I earned my Ph.D. in computer science at the National University of Singapore in 2022,
+      advised by [Bingsheng He](https://www.comp.nus.edu.sg/~hebs/). I worked closely with
+      [Weng-Fai Wong](https://www.comp.nus.edu.sg/~wongwf/) and [Deming Chen](https://dchen.ece.illinois.edu/).
       I was inducted into the MICRO Hall of Fame in 2026 and received the
       AMD HACC Outstanding Researcher Award in 2023.
-    - >-
-      I lead the **Custom Computing Lab (CLab)** at HKUST(GZ). Our group develops sustainable
-      computing solutions for AI and big data through customized hardware architectures and specialized system designs.
 
 research:
-  title: Research Areas
+  title: Research
   areas:
-    - icon: fa-microchip
-      title: Architecture
-      points:
-        - Efficient Domain-Specific Accelerators (DSA) for LLM/VLA
-        - Near-Memory / Processing-in-Memory (PIM) Computing
-    - icon: fa-network-wired
-      title: System
-      points:
-        - Efficient system design for LLMs/VLAs
-        - Heterogeneous computing with FPGA, GPU, and NPUs
-    - icon: fa-diagram-project
-      title: Algorithm
-      points:
-        - Hardware-aware algorithms for efficient AI computing
-        - Algorithm-system-architecture co-design
+    - title: Architecture
+      description: We architect LLM/VLA accelerators and near-/in-memory computing hardware.
+    - title: System
+      description: We build high-efficiency AI serving systems across GPUs, FPGAs, and NPUs.
+    - title: Algorithm
+      description: We develop hardware-aware algorithms using low-bit precision and dynamic sparsity.
+  questions:
+    - title: Efficient AI Inference
+      question: >-
+        How can we use lower precision and skip unnecessary computation to speed up inference, from a single chip to a GPU cluster?
+      papers: |
+        - **AI Accelerators · Low precision** [April](publications/#chen2025april) (DAC ’25), [AxCore](publications/#AxCore) (MICRO ’25), [OA-LAMA](publications/#OA-LAMA) (ICCAD ’25), [MixFP4](publications/#MixFP4) (ICML ’26)
+        - **AI Accelerators · Architecture** [UniCore](publications/#UniCore) (ISCA ’26), [Ultra-DSP](publications/#UltraDSP) (MICRO ’26), [SCOPE](publications/#SCOPE) (MICRO ’26), [Sparse by Command](publications/#SparseByCommand) (MICRO ’26), [SILENUS](publications/#SILENUS) (HPCA ’27)
+        - **AI Infra · Serving and distributed execution** [Automatic parallelization](publications/#wu2025apnet) (APNet ’25), [TensorBridge](publications/#TensorBridge) (ATC ’26), [InfiniLoRA](publications/#InfiniLoRA) (ATC ’26), [SAFS](publications/#SAFS) (ICNP ’26)
+
+    - title: Graph & Data Processing
+      question: >-
+        How can we keep processors busy when graph traversals and database queries access memory irregularly?
+      papers: |
+        - **Data layout and routing** [HBM hash tables](publications/#cheng2019deploying) (CIKM ’19), [FPGA hash joins](publications/#chen2020fpga) (CIDR ’20), [Data shuffling](publications/#chen2019fly) (FPL ’19), [Skew-oblivious routing](publications/#chen2021skew) (DAC ’21)
+        - **Programmable graph engines** [G3](publications/#liu2020g3) (VLDB ’20), [ThunderGP](publications/#chen2021thundergp) (FPGA ’21), [ReGraph](publications/#chen2022regraph) (MICRO ’22), [Clementi](publications/#yu2025climenti) (SIGMOD ’25), [Graphitron](publications/#Graphitron) (LCTES ’25)
+        - **Graph and tree traversal** [OBFS](publications/#liu2019obfs) (FPT ’19), [LightRW](publications/#tan2023lightrw) (SIGMOD ’23), [DSTREE](publications/#DSTREE) (IPDPS ’26), [RidgeWalker](publications/#RidgeWalker) (HPCA ’26), [RidgeBridge](publications/#RidgeBridge) (MICRO ’26), [FenWalker](publications/#FenWalker) (SIGMOD ’27)
+        - **Pattern matching and similarity search** [GPU automata processing](publications/#Automata-taco) (TACO ’25), [X-SET](publications/#X-SET) (MICRO ’25), [MFNNS](publications/#MFNNS) (MICRO ’26), [OmniBit](publications/#OmniBit) (PPoPP ’27), [FluxMatch](publications/#FluxMatch) (HPCA ’27)
 
 openings:
-  title: Openings
-  lead: "I am actively recruiting self-motivated candidates for the following positions:"
-  roles:
-    - PhD Students
-    - MPhil Students
-    - Research Assistants
+  title: Join CLab
+  lead: We’re recruiting PhD students, MPhil students, and research assistants.
   body: >-
-    Applicants with backgrounds in computer engineering, computer science, electronic engineering, or related fields are welcome.
-    <br>
-    We also have open positions focusing on <strong>Vision-Language-Action (VLA) models</strong> and <strong>Embodied AI</strong>.
+    We have openings in <strong>Vision-Language-Action (VLA) models</strong> and <strong>Embodied AI</strong>.
   cta: Email your CV and transcript
 
 news:
   title: Recent News
   all_label: All news
   aria_label: Recent news
-  paper_label: Paper
-  default_label: News
 
 awards:
   title: Awards

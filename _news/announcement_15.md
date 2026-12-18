@@ -1,5 +1,6 @@
 ---
 layout: post
+preview: "[TensorBridge](/publications/#TensorBridge) and [InfiniLoRA](/publications/#InfiniLoRA) were accepted to **ATC 2026**."
 date: 2026-09-19 00:00:00+0800
 inline: true
 related_posts: false

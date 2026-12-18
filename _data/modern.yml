@@ -1,0 +1,50 @@
+topics:
+  AI Accelerators: [SILENUS, SCOPE, UltraDSP, SparseByCommand, UniCore, AxCore, OA-LAMA, chen2025april, MixFP4]
+  AI Infra: [TensorBridge, InfiniLoRA, SAFS, wu2025apnet]
+  FPGA Systems: [FluxMatch, FenWalker, UltraDSP, RidgeWalker, Graphitron, yu2025climenti, tan2023lightrw, chen2022regraph, chen2022thundergp, chen2021thundergp, chen2021skew, tan2021thundering, chen2020fpga, chen2019fly, liu2019obfs]
+  Graph & Data Processing: [FluxMatch, FenWalker, MFNNS, RidgeBridge, DSTREE, RidgeWalker, X-SET, Graphitron, yu2025climenti, gui2019survey, liu2019obfs, liu2020g3, chen2021thundergp, chen2022regraph, chen2022thundergp, tan2023lightrw, chen2019fly, OmniBit, Automata-taco, cheng2019deploying, chen2020fpga, chen2021skew, tan2021thundering]
+features:
+  - key: UniCore
+    venue: ISCA
+    caption: The UniCore systolic array and its unified format converter
+    page: 6
+    summary: One matrix engine supports multiple bit widths, so different layers of a language model can use different precision.
+  - key: InfiniLoRA
+    venue: ATC
+    summary: InfiniLoRA runs LoRA adapters separately from the base model so each can scale with demand.
+  - key: SCOPE
+    venue: MICRO
+    caption: SCOPE processing elements and array microarchitecture
+    page: 7
+    summary: SCOPE runs nonlinear functions on the same array that handles matrix multiplication, reducing stalls during inference.
+  - key: UltraDSP
+    venue: MICRO
+    caption: Overview of the ACE architecture and its memory channels
+    page: 9
+    summary: Ultra-DSP packs multiple low-bit operations into one FPGA DSP block and corrects the overlap to recover exact results.
+  - key: MixFP4
+    venue: ICML
+    caption: Tensor core support for MixFP4
+    page: 6
+    summary: MixFP4 lets each block of weights use either floating-point or integer values within the same four-bit format.
+  - key: TensorBridge
+    venue: ATC
+    summary: TensorBridge lets GPUs with FP8 Tensor Cores serve models stored with four-bit floating-point weights.
+  - key: SAFS
+    venue: ICNP
+    summary: SAFS schedules network transfers according to when the next stage of an AI pipeline needs the data.
+  - key: MFNNS
+    venue: MICRO
+    caption: MFNNS architecture and modified memory module
+    page: 9
+    summary: MFNNS screens candidate neighbors near memory before fetching full vectors for a distance calculation.
+  - key: X-SET
+    venue: MICRO
+    caption: X-SET processor and its barrier-free scheduler
+    page: 5
+    summary: X-SET accelerates graph pattern matching by scheduling parallel set intersections as their inputs become available.
+  - key: chen2022regraph
+    venue: MICRO
+    caption: ReGraph architecture with big and little pipeline clusters
+    page: 5
+    summary: ReGraph assigns graph partitions to different FPGA pipelines according to how they access memory.

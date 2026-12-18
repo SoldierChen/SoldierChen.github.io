@@ -1,87 +1,79 @@
-{% assign home_data = site.data.home %}
-{% assign biography = home_data.biography %}
-{% assign openings = home_data.openings %}
-{% assign news_text = home_data.news %}
-
-<section class="home-content-section home-intro" id="biography">
-  <h2>{{ biography.title }}</h2>
-  {% for paragraph in biography.paragraphs %}
-    {{ paragraph | markdownify }}
-  {% endfor %}
-</section>
-
-<section class="home-content-section" id="research">
-  <h2>{{ home_data.research.title }}</h2>
-  <div class="home-research-grid">
-    {% for area in home_data.research.areas %}
-      <article class="home-research-card">
-        <header class="home-research-card-header">
-          <span class="home-research-icon" aria-hidden="true"><i class="fa-solid {{ area.icon }}"></i></span>
-          <h3>{{ area.title }}</h3>
-        </header>
-        <ul class="home-research-points">
-          {% for point in area.points %}
-            <li>{{ point }}</li>
-          {% endfor %}
-        </ul>
-      </article>
-    {% endfor %}
-  </div>
-</section>
-
-<section class="home-content-section" id="openings">
-  <h2>{{ openings.title }}</h2>
-  <div class="home-opening-panel">
-    <p class="home-opening-lead">{{ openings.lead }}</p>
-    <ul class="home-opening-roles">
-      {% for role in openings.roles %}
-        <li>{{ role }}</li>
-      {% endfor %}
-    </ul>
-    <p class="home-opening-note">{{ openings.body }}</p>
-    <a class="home-opening-email" href="mailto:{{ site.email }}">
-      <i class="fa-solid fa-envelope" aria-hidden="true"></i>
-      <span>{{ openings.cta }}</span>
-      <span aria-hidden="true">→</span>
-    </a>
-  </div>
-</section>
-
-<section class="home-content-section" id="news">
-  <div class="home-section-title-row">
-    <h2>{{ news_text.title }}</h2>
-    <a class="home-section-link" href="{{ '/news/' | relative_url }}">
-      {{ news_text.all_label }} →
-    </a>
-  </div>
-  <ol class="home-timeline" aria-label="{{ news_text.aria_label }}">
-    {% assign latest_news = site.news | news_display_order %}
-    {% for item in latest_news limit: 6 %}
+{% assign modern = site.data.modern %}
+<section class="block" id="news">
+  <div class="block-head"><h2>Recent News</h2><a href="/news/">All news →</a></div>
+  <ol class="updates">
+    {% assign latest = site.news | news_display_order %}
+    {% for item in latest limit:6 %}
       <li>
-        <time datetime="{{ item.date | date: '%Y-%m' }}">
-          {{ item.date | date: '%b %Y' }}
-        </time>
-        <div>
-          {% if item.category == 'paper' %}
-            <span class="home-tag home-tag-paper">{{ news_text.paper_label }}</span>
-          {% else %}
-            <span class="home-tag home-tag-news">{{ news_text.default_label }}</span>
-          {% endif %}
-          {{ item.content | markdownify | remove: '<p>' | remove: '</p>' | replace: ':tada:', '' | replace: ':clap:', '' | replace: ':sparkles:', '' | strip }}
-        </div>
+        <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%b %Y' }}</time>
+        <div>{{ item.preview | default: item.content | markdownify | remove: '<p>' | remove: '</p>' | replace: ':tada:', '' | replace: ':clap:', '' | strip }}</div>
       </li>
     {% endfor %}
   </ol>
 </section>
-
-<section class="home-content-section" id="awards">
-  <h2>{{ home_data.awards.title }}</h2>
-  <ul class="home-award-list">
-    {% for award in home_data.awards.items %}
-      <li>
-        <strong>{{ award.title }}</strong>
-        <span>{{ award.meta }}</span>
-      </li>
+<section class="block" id="research">
+  <div class="block-head"><h2>{{ site.data.home.research.title }}</h2><a href="/publications/">All publications →</a></div>
+  <div class="research-pillars" role="group" aria-label="Architecture, system and algorithm co-design">
+    {% for area in site.data.home.research.areas %}
+      {% unless forloop.first %}
+        <svg class="co-arrow" viewBox="0 0 32 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 8h28M8 2 2 8l6 6M24 2l6 6-6 6"/>
+        </svg>
+      {% endunless %}
+      <div class="pillar">
+        <h3>{{ area.title }}</h3>
+        <p>{{ area.description }}</p>
+      </div>
+    {% endfor %}
+    <div class="co-loop" aria-hidden="true"><span>Co-design</span></div>
+  </div>
+  <div class="selected-head">
+    <h3>Selected papers</h3>
+    {% include topic-filter.liquid %}
+  </div>
+  <div class="highlights">
+    {% for item in modern.features %}
+      {% assign paper = site.data.papers[item.key] %}
+      {% unless paper.authors.last == site.data.home.profile.name %}{% continue %}{% endunless %}
+      <article data-topics="{% include paper-tags.liquid key=item.key %}">
+        <div class="paper-details">
+          <h4><a href="/publications/#{{ item.key }}">{{ paper.title }}</a> <small>{{ item.venue }} {{ paper.year }}</small></h4>
+          <div class="byline">{% for name in paper.authors %}{% if name == site.data.home.profile.name %}<b>{{ name }}</b>{% else %}{{ name }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</div>
+          <p>{{ item.summary }}</p>
+          {% if paper.pdf != blank or paper.code != blank %}
+          <div class="resources">
+            {% if paper.pdf != blank %}
+              {% assign pdf = paper.pdf | prepend: '/assets/pdf/' %}
+              <a href="{{ pdf }}"><i class="fa-regular fa-file-pdf"></i> Paper</a>
+              {% if item.page %}{% include paper-diagram.liquid feature=item pdf=pdf %}{% endif %}
+            {% endif %}
+            {% if paper.code != blank %}<a href="{{ paper.code }}"><i class="fa-brands fa-github"></i> Code</a>{% endif %}
+          </div>
+          {% endif %}
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+  <button class="reveal" id="more-papers" hidden></button>
+  <details class="directions">
+    <summary>Explore papers by research direction</summary>
+    <div class="research-columns">
+      {% for question in site.data.home.research.questions %}
+        <article class="research-area">
+          <h3>{{ question.title }}</h3>
+          <p>{{ question.question }}</p>
+          {{ question.papers | markdownify }}
+        </article>
+      {% endfor %}
+    </div>
+  </details>
+</section>
+{% include figure-zoom.liquid %}
+<section class="block" id="awards">
+  <div class="block-head"><h2>Awards &amp; Honors</h2></div>
+  <ul class="honors">
+    {% for award in site.data.home.awards.items %}
+      <li><strong>{{ award.title }}</strong><span>{{ award.meta }}</span></li>
     {% endfor %}
   </ul>
 </section>

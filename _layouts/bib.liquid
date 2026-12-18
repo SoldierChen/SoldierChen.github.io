@@ -1,44 +1,6 @@
 ---
 ---
-<div class="row">
-  {% if site.enable_publication_thumbnails %}
-    <div class="col-sm-2 {% if entry.preview %}preview{% else %}abbr{% endif %}">
-      {% if entry.preview %}
-        {% if entry.preview contains '://' %}
-          <img class="preview z-depth-1 rounded" src="{{ entry.preview }}">
-        {% else %}
-          {% assign entry_path = entry.preview | prepend: '/assets/img/publication_preview/' %}
-          {%
-            include figure.liquid
-            path=entry_path
-            sizes = "200px"
-            class="preview z-depth-1 rounded"
-            zoomable=false
-            alt=entry.preview
-          %}
-        {% endif %}
-      {% elsif entry.abbr %}
-        {% if site.data.venues[entry.abbr] %}
-          {% assign venue_style = null %}
-          {% if site.data.venues[entry.abbr].color != blank %}
-            {% assign venue_style = site.data.venues[entry.abbr].color | prepend: 'style="background-color:' | append: '"' %}
-          {% endif %}
-          <abbr
-            class="badge"
-            {% if venue_style %}
-              {{ venue_style }}
-            {% endif %}
-            ><a href="{{site.data.venues[entry.abbr].url}}">{{ entry.abbr }}</a></abbr
-          >
-        {% else %}
-          <abbr class="badge">{{ entry.abbr }}</abbr>
-        {% endif %}
-      {% endif %}
-    </div>
-  {% endif %}
-
-  <!-- Entry bib key -->
-  <div id="{{entry.key}}" class="{% if site.enable_publication_thumbnails %}col-sm-8{% else %}col-sm-12{% endif %}">
+<div class="paper-row" id="{{ entry.key }}" data-topics="{% include paper-tags.liquid key=entry.key %}">
     {% assign venue_abbr = entry.abbr %}
     {% if venue_abbr == blank %}
       {% if entry.type == 'article' %}
@@ -57,12 +19,15 @@
     {% endif %}
     {% assign short_year = entry.year | slice: 2, 2 %}
 
-    <div class="publication-citation-line">
+    <div class="publication-venue">
+      <span class="venue-prefix">{{ venue_abbr }} ’{{ short_year }}</span>
       {% assign entry_note_normalized = entry.note | downcase | strip %}
       {% if entry_note_normalized == 'to appear' %}
         <span class="publication-status">Accepted</span>
       {% endif %}
-      <span class="venue-prefix">[{{ venue_abbr }}'{{ short_year }}]</span>
+    </div>
+    <h3 class="title">{{ entry.title }}</h3>
+    <div class="publication-citation-line">
       <span class="author">
       {% assign author_array_size = entry.author_array | size %}
 
@@ -76,7 +41,7 @@
         {% assign first_author_is_advised = true %}
       {% endif %}
 
-      {% for author in entry.author_array limit: author_array_limit %}
+      {%- for author in entry.author_array limit: author_array_limit -%}
         {% assign author_is_self = false %}
         {% assign author_last_name = author.last | remove: '¶' | remove: '&' | remove: '*' | remove: '†' | remove: '^' %}
         {% if site.scholar.last_name contains author_last_name %}
@@ -95,30 +60,20 @@
           {% endfor %}
         {% endif %}
 
-        {% if forloop.length > 1 %}
-          {% if forloop.first == false %},&nbsp;{% endif %}
-          {% if forloop.last and author_array_limit == author_array_size %}and&nbsp;{% endif %}
-        {% endif %}
-        {% if author_is_self %}
-          <span class="author-self">
-            {{- author.first }}
-            {{ author.last -}}
-          </span>
-          {% if first_author_is_advised and forloop.last and author_array_limit == author_array_size %}
+        {%- if forloop.last and forloop.length > 1 and author_array_limit == author_array_size %}and {% endif -%}
+        {%- capture author_name -%}{{ author.first }}&nbsp;{{ author.last }}{%- endcapture -%}
+        {%- if author_is_self -%}
+          <span class="author-self">{{ author_name }}</span>
+          {%- if first_author_is_advised and forloop.last and author_array_limit == author_array_size -%}
             <sup class="corresponding-author" title="Corresponding author">#</sup>
-          {% endif %}
-        {% else %}
-          {% if coauthor_url %}
-            <a href="{{coauthor_url}}">
-              {{- author.first }}
-              {{ author.last -}}
-            </a>
-          {% else %}
-            {{ author.first }}
-            {{ author.last }}
-          {% endif %}
-        {% endif %}
-      {% endfor %}
+          {%- endif -%}
+        {%- elsif coauthor_url -%}
+          <a href="{{ coauthor_url }}">{{ author_name }}</a>
+        {%- else -%}
+          {{- author_name -}}
+        {%- endif -%}
+        {%- unless forloop.last %}, {% endunless -%}
+      {%- endfor -%}
       {% assign more_authors = author_array_size | minus: author_array_limit %}
 
       {% assign more_authors_hide = more_authors | append: ' more author' %}
@@ -155,7 +110,6 @@
       {% endif %}
       </span>
     </div>
-    <div class="title">{{ entry.title }}</div>
 
     <!-- Journal/Book title and date -->
     {% assign proceedings = 'inproceedings,incollection' | split: ',' %}
@@ -202,15 +156,14 @@
       {% endif %}
       {% if entry.pdf %}
         {% if entry.pdf contains '://' %}
-          <a href="{{ entry.pdf }}" class="publication-icon" title="PDF" aria-label="PDF"><i class="fa-solid fa-file-pdf"></i></a>
+          <a href="{{ entry.pdf }}" class="publication-icon" title="PDF" aria-label="PDF"><i class="fa-regular fa-file-pdf" aria-hidden="true"></i>PDF</a>
         {% else %}
           <a
             href="{{ entry.pdf | prepend: '/assets/pdf/' | relative_url }}"
             class="publication-icon"
             title="PDF"
             aria-label="PDF"
-            ><i class="fa-solid fa-file-pdf"></i
-          ></a>
+            ><i class="fa-regular fa-file-pdf" aria-hidden="true"></i>PDF</a>
         {% endif %}
       {% endif %}
       {% if entry.supp %}
@@ -235,7 +188,7 @@
         <a href="{{ entry.blog }}" class="publication-icon" title="Blog" aria-label="Blog"><i class="fa-solid fa-pen-nib"></i></a>
       {% endif %}
       {% if entry.code %}
-        <a href="{{ entry.code }}" class="publication-icon" title="Code" aria-label="Code"><i class="fa-brands fa-github"></i></a>
+        <a href="{{ entry.code }}" class="publication-icon" title="Code" aria-label="Code"><i class="fa-brands fa-github" aria-hidden="true"></i>Code</a>
       {% endif %}
       {% if entry.poster %}
         {% if entry.poster contains '://' %}
@@ -335,5 +288,4 @@
         <div style="text-align: center;">{% include video.liquid path=entry.video class="img-fluid rounded z-depth-1" controls=true %}</div>
       </div>
     {% endif %}
-  </div>
 </div>

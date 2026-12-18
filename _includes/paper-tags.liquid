@@ -1,0 +1,3 @@
+{%- for topic in site.data.modern.topics -%}
+  {%- if topic[1] contains include.key %}{{ topic[0] | slugify }} {% endif -%}
+{%- endfor -%}

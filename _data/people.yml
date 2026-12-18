@@ -1,10 +1,7 @@
-intro:
-  - >-
-    We are building **CLab**, a collaborative group working on AI accelerators, LLM systems,
-    graph analytics, and customized computing.
-  - >-
-    Interested in joining us as a PhD student, MPhil student, or research assistant?
-    Please [reach out by email](mailto:xinyuchen@hkust-gz.edu.cn).
+intro: >-
+  We work on AI accelerators, LLM systems, graph analytics, and custom computing.
+  Interested in joining us as a PhD student, MPhil student, or research assistant?
+  [Get in touch](mailto:xinyuchen@hkust-gz.edu.cn).
 
 # Sections and members appear on the page in the order listed here.
 sections:
@@ -120,7 +117,7 @@ sections:
 
 # Keep photos newest first.
 photos:
-  title: Group Photo
+  title: Group Photos
   items:
     - image: 2026-new-term-begins.jpg
       alt: CLab group photo at the beginning of the 2026 fall term

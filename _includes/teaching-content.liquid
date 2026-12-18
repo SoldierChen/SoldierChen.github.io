@@ -1,33 +1,25 @@
-<div class="teaching-experience">
-  {% for school in site.data.teaching %}
-    <section class="teaching-school">
-      <header class="teaching-school-header">
-        <span class="teaching-school-icon" aria-hidden="true"><i class="fa-solid fa-building-columns"></i></span>
-        <h2 class="teaching-institution">{{ school.institution }}</h2>
-        {% if school.role %}
-          <span class="teaching-school-role">{{ school.role }}</span>
-        {% endif %}
-      </header>
-      <ul class="teaching-course-list">
-        {% for course in school.courses %}
-          <li>
-            <span class="teaching-course-name">
-              <strong>{{ course.code }}:</strong>
-              <span>{{ course.title }}</span>
-            </span>
-            <span class="teaching-course-terms">
-              {%- for term in course.terms -%}
-                {%- unless forloop.first -%}<span class="teaching-term-separator">; </span>{%- endunless -%}
-                {%- if term.url -%}
-                  <a href="{{ term.url }}" target="_blank" rel="noopener">{{ term.label }}</a>
-                {%- else -%}
-                  <span>{{ term.label }}</span>
-                {%- endif -%}
-              {%- endfor -%}
-            </span>
-          </li>
-        {% endfor %}
-      </ul>
-    </section>
-  {% endfor %}
-</div>
+{% for school in site.data.teaching %}
+  <section class="academic-section">
+    <header>
+      <h2>{{ school.role }}</h2>
+      <span>{{ school.institution }}</span>
+    </header>
+    <ul class="academic-list">
+      {% for course in school.courses %}
+        <li>
+          <span class="academic-label">{{ course.code }}</span>
+          <strong>{{ course.title }}</strong>
+          <span class="course-terms">
+            {% for term in course.terms %}
+              {% if term.url %}
+                <a href="{{ term.url }}" target="_blank" rel="noopener">{{ term.label }}<span aria-hidden="true"> ↗</span></a>
+              {% else %}
+                <span>{{ term.label }}</span>
+              {% endif %}
+            {% endfor %}
+          </span>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endfor %}

@@ -1,5 +1,6 @@
 ---
 layout: post
+preview: "I was inducted into the **MICRO Hall of Fame** at MICRO-59 in Athens, Greece."
 date: 2026-11-03 00:00:00+0800
 inline: true
 related_posts: false

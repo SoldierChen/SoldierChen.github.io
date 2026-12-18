@@ -2,7 +2,6 @@
 layout: page
 permalink: /teaching/
 title: Teaching
-# description: MICS-6001C, HKUST(GZ), 2024 Fall 
 nav: true
 nav_order: 4
 ---

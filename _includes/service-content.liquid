@@ -1,8 +1,16 @@
-<ul class="service-list">
-  {% for item in site.data.service %}
-    <li>
-      <strong>{{ item.role }}:</strong>
-      <span>{{ item.detail }}</span>
-    </li>
-  {% endfor %}
-</ul>
+{% for section in site.data.service %}
+  <section class="academic-section">
+    <header>
+      <h2>{{ section.title }}</h2>
+    </header>
+    <ul class="academic-list">
+      {% for item in section.entries %}
+        <li>
+          <span class="academic-label">{{ item.years }}</span>
+          <strong>{{ item.venues }}</strong>
+          {% if item.role %}<span>{{ item.role }}</span>{% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endfor %}

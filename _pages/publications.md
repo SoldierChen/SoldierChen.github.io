@@ -2,11 +2,12 @@
 layout: page
 permalink: /publications/
 title: Publications
-description: "Students with † are advised by me; Authors with * are co-first authors; # denotes the corresponding author."
+description: "†&nbsp;Student&nbsp;advised&nbsp;by&nbsp;me &emsp; *&nbsp;Co-first&nbsp;author &emsp; #&nbsp;Corresponding&nbsp;author"
 nav: true
 nav_order: 2
 ---
 
+{% include topic-filter.liquid %}
 <div class="publications">
 
 {% bibliography %}

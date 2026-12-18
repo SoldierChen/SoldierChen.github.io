@@ -1,51 +1,19 @@
-<header>
-  <!-- Nav Bar -->
-  <nav id="navbar" class="navbar navbar-light navbar-expand-sm {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" role="navigation">
-    <div class="container">
-      <a class="navbar-brand home-brand" href="{{ '/' | relative_url }}">Xinyu Chen</a>
-      <!-- Navbar Toggle -->
-      <button
-        class="navbar-toggler collapsed ml-auto"
-        type="button"
-        data-toggle="collapse"
-        data-target="#navbarNav"
-        aria-controls="navbarNav"
-        aria-expanded="false"
-        aria-label="Toggle navigation"
-      >
-        <span class="sr-only">Toggle navigation</span>
-        <span class="icon-bar top-bar"></span>
-        <span class="icon-bar middle-bar"></span>
-        <span class="icon-bar bottom-bar"></span>
-      </button>
-
-      <div class="collapse navbar-collapse text-right" id="navbarNav">
-        <ul class="navbar-nav ml-auto flex-nowrap">
-          <li class="nav-item {% if page.permalink == '/' %}active{% endif %}">
-            <a class="nav-link" href="{{ '/' | relative_url }}">Home</a>
-          </li>
-          <li class="nav-item {% if page.url contains '/publications/' %}active{% endif %}">
-            <a class="nav-link" href="{{ '/publications/' | relative_url }}">Publications</a>
-          </li>
-          <li class="nav-item {% if page.url contains '/people/' %}active{% endif %}">
-            <a class="nav-link" href="{{ '/people/' | relative_url }}">People</a>
-          </li>
-          <li class="nav-item {% if page.url contains '/teaching/' %}active{% endif %}">
-            <a class="nav-link" href="{{ '/teaching/' | relative_url }}">Teaching</a>
-          </li>
-          <li class="nav-item {% if page.url contains '/service/' %}active{% endif %}">
-            <a class="nav-link" href="{{ '/service/' | relative_url }}">Service</a>
-          </li>
-        </ul>
-      </div>
+<header class="mast">
+  <div class="bar">
+    <a class="clab" href="/" aria-label="CLab home">
+      <svg viewBox="0 0 36 36" width="34" height="34" fill="currentColor" aria-hidden="true">
+        <path d="M18 1 35 10 18 19 1 10Z"/>
+        <path d="M1 14 18 23 35 14V20L18 29 1 20Z" opacity=".73"/>
+        <path d="M1 24 18 33 35 24V27L18 36 1 27Z" opacity=".42"/>
+      </svg>CLab
+    </a>
+    <nav class="ribbon" id="links" aria-label="Main">
+      <a href="/">Home</a><a href="/#research">Research</a><a href="/publications/">Publications</a><a href="/people/">People</a><a href="/teaching/">Teaching</a><a href="/service/">Service</a>
+    </nav>
+    <div class="bar-controls">
+      <button id="mode" aria-label="Dark mode" aria-pressed="false"><i class="fa-regular fa-moon"></i></button>
+      <button id="menu" aria-controls="links" aria-expanded="false" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
     </div>
-  </nav>
-  {% if site.enable_progressbar %}
-    <!-- Scrolling Progress Bar -->
-    <progress id="progress" value="0">
-      <div class="progress-container">
-        <span class="progress-bar"></span>
-      </div>
-    </progress>
-  {% endif %}
+  </div>
 </header>
+<script defer src="{{ '/assets/js/modern.js' | bust_file_cache }}"></script>

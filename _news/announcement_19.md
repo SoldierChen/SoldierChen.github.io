@@ -1,5 +1,6 @@
 ---
 layout: post
+preview: "[SILENUS](/publications/#SILENUS) and [FluxMatch](/publications/#FluxMatch) were accepted to **HPCA 2027**."
 date: 2026-11-03 00:00:00+0800
 inline: true
 related_posts: false
