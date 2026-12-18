@@ -7,15 +7,15 @@ profile:
 biography:
   paragraphs:
     - >-
-      I lead the [Custom Computing Lab (CLab)](people/) in the Microelectronics Thrust.
+      I lead the **Custom Computing Lab (CLab)** in the Microelectronics Thrust.
       We build AI accelerators and infrastructure for inference.
-      I’m an Affiliate Assistant Professor at [HKUST](https://hkust.edu.hk/).
+      I’m an Affiliate Assistant Professor at HKUST.
       Previously, I worked on DPUs as a Principal Engineer at HiSilicon.
       I earned my Ph.D. in computer science from the National University of Singapore in 2022.
-      I was advised by [Bingsheng He](https://www.comp.nus.edu.sg/~hebs/) and work closely with
-      [Weng-Fai Wong](https://www.comp.nus.edu.sg/~wongwf/) and [Deming Chen](https://dchen.ece.illinois.edu/).
-      I was inducted into the [MICRO Hall of Fame](https://www.sigmicro.org/awards/microhof.php) in 2026
-      and am a recipient of the [AMD HACC Outstanding Researcher Award](https://www.amd-haccs.io/awards.html).
+      I was advised by Bingsheng He and work closely with
+      Weng-Fai Wong and Deming Chen.
+      I was inducted into the **MICRO Hall of Fame** in 2026
+      and received the **AMD HACC Outstanding Researcher Award** in 2022.
 
 research:
   title: Research
@@ -49,7 +49,7 @@ openings:
   lead: We’re recruiting PhD students, MPhil students, and research assistants.
   body: >-
     We welcome applications in all CLab research areas.
-    We also have openings for research on <b>Vision-Language-Action (VLA)</b> models and <b>Embodied AI</b>.
+    We also have openings for research on Vision-Language-Action (VLA) models and Embodied AI.
   cta: Email your CV and transcript
 
 news:
@@ -61,11 +61,10 @@ awards:
   title: Awards
   items:
     - title: MICRO Hall of Fame
-      url: https://www.sigmicro.org/awards/microhof.php
       meta: MICRO-59 · Athens, Greece · November 3, 2026
     - title: First Prize, Graph Computing System Design Challenge
       meta: CCF SYS · 2025
     - title: AMD HACC Outstanding Researcher Award
-      url: https://www.amd-haccs.io/awards.html
+      meta: AMD · 2022
     - title: NUS Research Achievement Award
       meta: National University of Singapore · 2022

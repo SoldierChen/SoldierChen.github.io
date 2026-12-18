@@ -74,7 +74,7 @@
   <ul class="honors">
     {% for award in site.data.home.awards.items %}
       <li>
-        <strong>{% if award.url %}<a href="{{ award.url }}">{{ award.title }}</a>{% else %}{{ award.title }}{% endif %}</strong>
+        <strong>{{ award.title }}</strong>
         {% if award.meta %}<span>{{ award.meta }}</span>{% endif %}
       </li>
     {% endfor %}
