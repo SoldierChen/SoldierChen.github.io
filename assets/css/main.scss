@@ -377,51 +377,5 @@ $max-content-width: {{ site.max_width }};
   }
 }
 
-.team-intro {
-  max-width: 760px;
-  color: var(--muted);
-  a { white-space: nowrap; font-weight: 500; }
-}
-.team-section {
-  margin-top: 44px;
-  h2 { font: 630 var(--section-heading)/1.2 var(--display); letter-spacing: -.03em; margin: 0 0 15px; }
-}
-.team-grid, .team-photo-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 6%;
-  padding: 0;
-  margin: 0;
-}
-.team-grid {
-  list-style: none;
-  li { padding: 19px 0; border-top: 1px solid var(--home-line); }
-  p { font-size: var(--detail); line-height: 1.65; color: var(--muted); margin: 0; }
-  .team-degree { display: grid; grid-template-columns: 40px 1fr; }
-  .team-degree span { color: var(--home-muted); font-size: var(--label); line-height: 23px; }
-}
-.team-member-header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 3px 14px;
-  margin-bottom: 7px;
-  h3 { font-size: var(--entry-heading); font-weight: 550; letter-spacing: -.015em; margin: 0; }
-  span { font-size: var(--label); font-variant-numeric: tabular-nums; color: var(--home-muted); }
-}
-.team-photo-grid {
-  gap: 26px 3%;
-  figure { margin: 0; }
-  img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 5px; }
-  .team-photo-crop-top { object-position: center 35%; }
-  figcaption { font-size: var(--detail); color: var(--home-muted); margin-top: 9px; }
-}
-@media (max-width: 740px) {
-  .team-section {
-    margin-top: 32px;
-  }
-  .team-grid, .team-photo-grid { grid-template-columns: 1fr; }
-  .team-grid li { padding: 16px 0; }
-}
+@import "people";
 @import "modern";

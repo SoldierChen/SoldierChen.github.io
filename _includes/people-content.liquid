@@ -1,52 +1,47 @@
 {% assign people = site.data.people %}
-<div class="team-intro">{{ people.intro | markdownify }}</div>
+<div class="people-cover">
+  <div>
+    <h1>{{ page.title }}</h1>
+    {{ people.intro | markdownify }}
+    <a href="mailto:{{ site.email }}?subject=Joining%20CLab">Join CLab ↗</a>
+  </div>
+  {% include people-album.liquid photos=people.photos %}
+</div>
 
 {% for section in people.sections %}
-  <section class="team-section">
-    <h2>{{ section.title }}</h2>
-    <ul class="team-grid">
+  <section class="directory" id="{{ section.title | slugify }}">
+    <h2>{{ section.title }}<small>{{ section.members.size }}</small></h2>
+    <ul>
       {% for member in section.members %}
         <li>
-          <div class="team-member-header">
-            <h3>
-              {% if member.website %}
-                <a href="{{ member.website }}">{{ member.name }}</a>
-              {% else %}
-                {{ member.name }}
-              {% endif %}
-            </h3>
-            {% if member.start %}
-              <span>{{ member.start }} – {{ member.end | default: 'Present' }}</span>
-            {% elsif member.graduation_year %}
-              <span>{{ member.degree }}, {{ member.graduation_year }}</span>
+          <h3>
+            <span class="portrait-mark tone-{{ member.tone | default: 'blue' }}{% if member.initials == 'WW' %} wide{% endif %}" aria-hidden="true">{{ member.initials }}</span>
+            {% if member.website %}
+              <a href="{{ member.website }}">{{ member.name }}</a>
+            {% else %}
+              <span>{{ member.name }}</span>
             {% endif %}
-          </div>
-          {% if member.destination %}<p>{{ member.destination }}</p>{% endif %}
-          {% if member.co_supervisor %}
-            <p>Co-supervised with <a href="{{ member.co_supervisor.url }}">{{ member.co_supervisor.name }}</a></p>
+          </h3>
+          {% if member.graduation_year %}
+            <div class="placement">{{ member.destination }}</div>
+            <span class="when">{{ member.degree }} · {{ member.graduation_year }}</span>
+          {% else %}
+            <div class="schools">
+              {% assign schools = member.education | group_by: 'institution' %}
+              {% for school in schools %}
+                <span>{{ school.items | map: 'degree' | sort | join: '&amp;' }}</span>
+                <div>{{ school.name }}</div>
+              {% endfor %}
+              {% if member.co_supervisor %}
+                <div class="supervisor">Co-supervised with <a href="{{ member.co_supervisor.url }}">{{ member.co_supervisor.name }}</a></div>
+              {% endif %}
+            </div>
+            {% assign start = member.start | replace: '/', '-' %}
+            <span class="when">{% unless member.end %}Since {% endunless %}<time datetime="{{ start }}">{{ start | append: '-01' | date: '%b %Y' }}</time>{% if member.end %} – {{ member.end }}{% endif %}</span>
           {% endif %}
-          {% for education in member.education %}
-            <p class="team-degree"><span>{{ education.degree }}</span>{{ education.institution }}</p>
-          {% endfor %}
         </li>
       {% endfor %}
     </ul>
   </section>
 {% endfor %}
-
-<section class="team-section">
-  <h2>{{ people.photos.title }}</h2>
-  <div class="team-photo-grid">
-    {% for photo in people.photos.items %}
-      {% assign image_url = photo.image | prepend: '/assets/img/' | relative_url %}
-      <figure>
-        <a href="{{ image_url }}">
-          <img src="{{ image_url }}" alt="{{ photo.alt }}" loading="lazy"
-            {% if photo.crop == 'top' %}class="team-photo-crop-top"{% endif %}
-          >
-        </a>
-        <figcaption>{{ photo.caption }}</figcaption>
-      </figure>
-    {% endfor %}
-  </div>
-</section>
+<p class="lab-invite-line">{{ people.invitation }} <a href="mailto:{{ site.email }}">Get in touch ↗</a></p>

@@ -1,5 +1,6 @@
 ---
 layout: page
+custom_header: true
 title: People
 permalink: /people/
 nav: true

@@ -1,0 +1,121 @@
+.people-cover {
+  display: grid;
+  grid-template-columns: 43% 51%;
+  gap: 6%;
+  align-items: center;
+  margin: 36px 0 30px;
+  h1 { margin: 0 0 15px; font-size: var(--page-heading); font-weight: 650; letter-spacing: -.035em; }
+  p { color: var(--muted); font-size: 17px; line-height: 1.6; margin-bottom: 16px; text-wrap: pretty; }
+  p strong { color: var(--ink); font-weight: 600; }
+  a { font-weight: 600; font-size: var(--detail); }
+}
+
+.directory {
+  margin: 0 0 40px;
+  h2 { font-size: var(--section-heading); font-weight: 630; letter-spacing: -.03em; margin: 0 0 13px; }
+  h2 small { font-size: 16px; font-weight: 500; letter-spacing: 0; margin-left: 8px; color: var(--home-muted); vertical-align: 3px; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li {
+    display: grid;
+    grid-template-columns: 24% minmax(0, 1fr) auto;
+    gap: 0 20px;
+    border-top: 1px solid var(--home-line);
+    padding: 15px 0;
+    align-items: center;
+  }
+  h3 { display: flex; align-items: center; gap: 18px; font-size: 17px; line-height: 1.5; font-weight: 600; letter-spacing: -.014em; margin: 0; }
+  .schools {
+    display: grid;
+    grid-template-columns: minmax(3.5rem, max-content) minmax(0, 1fr);
+    gap: 3px 10px;
+    span { white-space: nowrap; color: var(--home-muted); font-size: var(--label); line-height: 1.65; }
+    .supervisor { grid-column: 1 / -1; }
+  }
+  .schools, .placement { font-size: var(--detail); line-height: 1.55; color: var(--muted); }
+  .when { text-align: right; font-size: var(--label); color: var(--home-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+}
+.portrait-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+  font: 600 15px/1 var(--display);
+  letter-spacing: -.025em;
+  user-select: none;
+  &.wide { font-size: 14px; }
+}
+$avatar-tones: (
+  "blue" #e3edff #31579b, "teal" #daf1f0 #196965, "violet" #ede9fc #65509c,
+  "clay" #fbe9df #984d30, "slate" #e4edf6 #395c7c, "jade" #e4f1e6 #386849
+);
+@each $name, $light, $dark in $avatar-tones {
+  .portrait-mark.tone-#{$name} { background: $light; color: $dark; }
+  .night .portrait-mark.tone-#{$name} { background: $dark; color: $light; }
+}
+.lab-invite-line {
+  font-size: 16px;
+  line-height: 1.65;
+  border-top: 1px solid var(--home-line);
+  padding: 22px 0 6px;
+  color: var(--muted);
+  a { white-space: nowrap; font-weight: 600; }
+}
+.lab-album {min-width:0;position:relative}
+.photo-window {position:relative;aspect-ratio:1.94;border-radius:16px;overflow:hidden;background:var(--tint);touch-action:pan-y pinch-zoom;isolation:isolate}
+.photo-slide {position:absolute;inset:0;display:block;-webkit-user-drag:none;user-select:none}
+.photo-slide[aria-hidden="true"] {visibility:hidden;pointer-events:none}
+.photo-slide:focus-visible {outline-offset:-5px!important;outline-color:white!important}
+.photo-window .photo-slide img {display:block;width:100%;height:100%;max-width:none;border-radius:0;object-fit:cover;pointer-events:none;object-position:50% 52%}
+.photo-window .photo-slide img.team-photo-crop-top {object-position:50% 35%}
+.photo-window .photo-slide:first-child img {object-position:50% 60%}
+.album-row {display:flex;align-items:center;gap:8px;margin:6px -6px 0 0}
+.album-caption {font-size:14px;line-height:1.35;color:var(--home-muted);text-wrap:pretty}
+.album-controls {display:flex;margin-left:auto;flex-shrink:0}
+.album-controls button {display:grid;place-items:center;width:32px;height:34px;border-radius:50%;color:var(--muted);background:transparent;border:none;padding:0}
+.album-controls button:hover {background:var(--tint);color:var(--accent)}
+.album-controls svg {width:17px;height:17px;stroke:currentColor;stroke-width:2.1;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.album-controls .play-toggle svg {width:15px;height:15px}
+.play-toggle:not(.paused) .play, .play-toggle.paused .pause { display: none; }
+
+@media (max-width: 1024px) {
+  .album-row { min-height: 40px; }
+  .album-caption { font-size: 13px; }
+}
+@media (max-width: 920px) {
+  .directory li { grid-template-columns: 27% minmax(0, 1fr) auto; column-gap: 12px; }
+  .directory h3 { gap: 14px; }
+  .portrait-mark { width: 40px; height: 40px; font-size: 14px; }
+  .portrait-mark.wide { font-size: 13px; }
+}
+@media (max-width: 850px) {
+  .people-cover { grid-template-columns: 45% 51%; gap: 4%; margin: 22px 0 30px; }
+  .people-cover p { font-size: 16px; }
+}
+@media (max-width: 780px) {
+  .directory {
+    li { position: relative; padding: 16px 0 16px 57px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 10px; }
+    .portrait-mark { position: absolute; left: 0; top: 18px; }
+    .schools, .placement { order: 3; flex: 0 0 100%; min-width: 0; font-size: 14px; }
+    .schools { column-gap: 9px; grid-template-columns: minmax(3.25rem, max-content) minmax(0, 1fr); }
+    .when { margin-left: auto; font-size: 13px; }
+    .schools span { font-size: 13px; }
+  }
+}
+@media (max-width: 740px) {
+  .people-cover { grid-template-columns: 1fr; gap: 19px; margin-bottom: 24px; }
+  .people-cover h1 { margin-bottom: 9px; }
+  .people-cover p { margin-bottom: 8px; }
+  .directory h2 { margin-bottom: 11px; }
+  .directory { margin-bottom: 32px; }
+  .photo-window { aspect-ratio: 1.78; }
+  .album-controls button { width: 34px; height: 40px; }
+  .album-row { margin-top: 3px; }
+}
+@media (max-width: 385px) {
+  .directory li { padding-left: 49px; }
+  .portrait-mark { width: 35px; height: 35px; font-size: 13px; }
+  .portrait-mark.wide { font-size: 12px; }
+  .directory .when { font-size: 12px; }
+}

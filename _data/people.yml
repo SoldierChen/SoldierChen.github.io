@@ -1,7 +1,7 @@
 intro: >-
+  We’re the **Custom Computing Lab (CLab)** at HKUST (Guangzhou).
   We work on AI accelerators, LLM systems, and custom computing.
-  Interested in joining us as a PhD student, MPhil student, or research assistant?
-  [Get in touch](mailto:xinyuchen@hkust-gz.edu.cn).
+invitation: Interested in joining CLab as a PhD student, MPhil student, or research assistant?
 
 # Sections and members appear on the page in the order listed here.
 sections:
@@ -9,6 +9,7 @@ sections:
     members:
       - name: Wanyu Wang
         initials: WW
+        tone: blue
         start: 2026/09
         education:
           - degree: BS
@@ -17,18 +18,21 @@ sections:
             institution: University of Chinese Academy of Sciences (UCAS)
       - name: Binke Zhao
         initials: BZ
+        tone: teal
         start: 2026/09
         education:
           - degree: BS
             institution: University of Electronic Science and Technology of China (UESTC)
       - name: Yixiang Zhu
         initials: YZ
+        tone: violet
         start: 2026/01
         education:
           - degree: BS
             institution: Nankai University
       - name: Jingyu Guo
         initials: JG
+        tone: clay
         start: 2025/09
         education:
           - degree: BS
@@ -37,6 +41,7 @@ sections:
             institution: Institute of Computing Technology
       - name: Rui Meng
         initials: RM
+        tone: slate
         start: 2025/09
         education:
           - degree: BS
@@ -45,24 +50,28 @@ sections:
             institution: Institute of Computing Technology
       - name: Jiaxiang Zou
         initials: JZ
+        tone: jade
         start: 2025/09
         education:
           - degree: BS
             institution: University of Electronic Science and Technology of China (UESTC)
       - name: Chenxi Xu
         initials: CX
+        tone: violet
         start: 2024/09
         education:
           - degree: BS
             institution: Tsinghua University (THU)
       - name: Chenyu Zhang
         initials: CZ
+        tone: blue
         start: 2024/09
         education:
           - degree: BS
             institution: University of Electronic Science and Technology of China (UESTC)
       - name: Yonghao Chen
         initials: YC
+        tone: clay
         start: 2024/01
         education:
           - degree: MS
@@ -73,44 +82,71 @@ sections:
     members:
       - name: Ren Li
         initials: RL
+        tone: blue
         start: 2026/09
         education:
           - degree: BS
             institution: Nankai University
           - degree: MS
             institution: Nankai University
+      - name: Yinchao Chen
+        initials: YC
+        tone: teal
+        start: 2026/09
+        education:
+          - degree: BS
+            institution: Sun Yat-sen University (SYSU)
+      - name: Yiqun Song
+        initials: YS
+        tone: violet
+        start: 2026/09
+        education:
+          - degree: BS
+            institution: Zhejiang University (ZJU)
       - name: Jinwen He
         initials: JH
+        tone: slate
         start: 2025/09
         education:
           - degree: BS
             institution: Hunan University
       - name: Junnan Huang
         initials: JH
+        tone: clay
         start: 2025/09
         education:
           - degree: BS
             institution: Tianjin University
       - name: Zhuoyu Wang
         initials: ZW
+        tone: jade
         start: 2025/09
         education:
           - degree: BS
             institution: Jilin University
   - title: Alumni
     members:
+      - name: Zhenlin Wu
+        initials: ZW
+        tone: slate
+        degree: PhD
+        graduation_year: 2026
+        destination: Now at MetaX
       - name: Jiashu Zhang
         initials: JZ
+        tone: violet
         degree: MPhil
         graduation_year: 2026
         destination: Now at ByteDance Seed
       - name: Xingyu Chen
         initials: XC
+        tone: blue
         degree: MPhil
         graduation_year: 2026
         destination: Now at Tencent
       - name: Huangxu Chen
         initials: HC
+        tone: teal
         degree: MPhil
         graduation_year: 2026
         destination: Now a PhD student at NUS

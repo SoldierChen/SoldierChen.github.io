@@ -29,7 +29,7 @@ research:
   questions:
     - title: Efficient AI Inference
       question: >-
-        How can we use lower precision and skip unnecessary computation to speed up inference, from a single chip to a GPU cluster?
+        We co-design low-precision accelerators and serving systems to reduce LLM inference latency.
       papers: |
         - **AI Accelerators · Low precision** [April](publications/#chen2025april) (DAC ’25), [AxCore](publications/#AxCore) (MICRO ’25), [OA-LAMA](publications/#OA-LAMA) (ICCAD ’25), [MixFP4](publications/#MixFP4) (ICML ’26)
         - **AI Accelerators · Architecture** [UniCore](publications/#UniCore) (ISCA ’26), [Ultra-DSP](publications/#UltraDSP) (MICRO ’26), [SCOPE](publications/#SCOPE) (MICRO ’26), [Sparse by Command](publications/#SparseByCommand) (MICRO ’26), [SILENUS](publications/#SILENUS) (HPCA ’27)
@@ -37,7 +37,7 @@ research:
 
     - title: Graph & Data Processing
       question: >-
-        How can we keep processors busy when graph traversals and database queries access memory irregularly?
+        We optimize data layouts and scheduling to accelerate graph traversal, joins, and vector search.
       papers: |
         - **Data layout and routing** [HBM hash tables](publications/#cheng2019deploying) (CIKM ’19), [FPGA hash joins](publications/#chen2020fpga) (CIDR ’20), [Data shuffling](publications/#chen2019fly) (FPL ’19), [Skew-oblivious routing](publications/#chen2021skew) (DAC ’21)
         - **Programmable graph engines** [G3](publications/#liu2020g3) (VLDB ’20), [ThunderGP](publications/#chen2021thundergp) (FPGA ’21), [ReGraph](publications/#chen2022regraph) (MICRO ’22), [Clementi](publications/#yu2025climenti) (SIGMOD ’25), [Graphitron](publications/#Graphitron) (LCTES ’25)
@@ -61,7 +61,7 @@ awards:
   title: Awards
   items:
     - title: MICRO Hall of Fame
-      meta: MICRO-59 · Athens, Greece · November 3, 2026
+      meta: MICRO-59 · Athens, Greece · 2026
     - title: First Prize, Graph Computing System Design Challenge
       meta: CCF SYS · 2025
     - title: AMD HACC Outstanding Researcher Award

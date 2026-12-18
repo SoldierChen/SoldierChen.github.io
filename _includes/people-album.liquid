@@ -1,0 +1,26 @@
+<section class="lab-album" aria-label="{{ include.photos.title }}" aria-roledescription="carousel">
+  <div class="photo-window">
+    {% for photo in include.photos.items %}
+      {% assign image_url = photo.image | prepend: '/assets/img/' | relative_url %}
+      <a href="{{ image_url }}" class="photo-slide" data-caption="{{ photo.caption | escape }}"
+         aria-label="{{ photo.caption | escape }} — open full photo"
+         {% unless forloop.first %}aria-hidden="true" tabindex="-1"{% endunless %}>
+        <img src="{{ image_url }}" alt="{{ photo.alt | escape }}"
+             {% if forloop.first %}fetchpriority="high"{% elsif forloop.index > 2 %}fetchpriority="low"{% endif %}
+             {% if photo.crop == 'top' %}class="team-photo-crop-top"{% endif %}>
+      </a>
+    {% endfor %}
+  </div>
+  <div class="album-row">
+    <span class="album-caption" aria-live="off">{{ include.photos.items.first.caption }}</span>
+    <div class="album-controls" hidden>
+      <button type="button" aria-label="Previous photo" data-step="-1"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+      <button type="button" class="play-toggle" aria-label="Pause slideshow">
+        <svg viewBox="0 0 24 24" class="pause"><path d="M8 6v12M16 6v12" stroke-width="3.5"/></svg>
+        <svg viewBox="0 0 24 24" class="play"><path d="M7 5v14l11-7z" fill="currentColor"/></svg>
+      </button>
+      <button type="button" aria-label="Next photo" data-step="1"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+  </div>
+</section>
+<script defer src="{{ '/assets/js/people-album.js' | bust_file_cache }}"></script>
