@@ -28,7 +28,8 @@ layout: default
 </section>
 <aside class="join" id="openings">
   <i class="fa-solid fa-bullhorn" aria-hidden="true"></i>
-  <div><strong>Join CLab</strong> We’re recruiting PhD students, MPhil students, and research assistants.<br>Openings include <b>Vision-Language-Action (VLA)</b> models and <b>Embodied AI</b>.</div>
-  <a href="mailto:{{ site.email }}?subject=Joining%20CLab" title="Email your CV and transcript">Email your CV &amp; transcript ↗</a>
+  {% assign openings = site.data.home.openings %}
+  <div><strong>{{ openings.title }}</strong> {{ openings.lead }}<br>{{ openings.body }}</div>
+  <a href="mailto:{{ site.email }}?subject=Joining%20CLab" title="{{ openings.cta }}">Email your CV &amp; transcript ↗</a>
 </aside>
 {{ content }}
