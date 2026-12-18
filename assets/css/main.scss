@@ -246,6 +246,7 @@ $max-content-width: {{ site.max_width }};
   .home-timeline li { grid-template-columns: 1fr; gap: 4px; }
 }
 .reference-inner .publications {
+  --paper-heading: 1.0625rem;
   margin:0;
   h2.bibliography {
     border:0; color:var(--ink); font:630 var(--section-heading)/1.2 var(--display);
@@ -255,7 +256,7 @@ $max-content-width: {{ site.max_width }};
     margin:0;
     li { margin:0; padding:17px 0; border-top:1px solid var(--home-line); }
     .title {
-      margin:0; font-size: var(--entry-heading); line-height:1.36; font-weight:650; letter-spacing:-.024em;
+      margin:0; font-size:var(--paper-heading); line-height:1.36; font-weight:650; letter-spacing:-.024em;
       color:var(--ink); text-wrap:pretty;
     }
   }
@@ -266,7 +267,7 @@ $max-content-width: {{ site.max_width }};
   }
   .venue-prefix {
     display:block; color:var(--accent); font-weight:650;
-    font-size:1.0625rem; line-height:1.44; letter-spacing:-.015em;
+    font-size:var(--paper-heading); line-height:1.44; letter-spacing:-.015em;
   }
   .publication-status { font-size: var(--label); color:var(--home-muted); }
   .publication-citation-line { text-wrap:pretty; font-size: var(--detail); line-height:1.55; margin-top:5px; color:var(--muted); }
@@ -349,7 +350,8 @@ $max-content-width: {{ site.max_width }};
     font-variant-numeric: tabular-nums;
     color: var(--accent);
   }
-  strong { font-size: var(--entry-heading); line-height: 1.45; font-weight: 550; letter-spacing: -.015em; color: var(--ink); }
+  strong, .service-role { font-size: var(--entry-heading); line-height: 1.45; letter-spacing: -.015em; }
+  strong { font-weight: 550; color: var(--ink); }
 }
 .course-terms {
   display: flex;
